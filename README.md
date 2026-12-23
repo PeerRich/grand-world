@@ -18,7 +18,7 @@ Open <http://localhost:3000/play> and drive. `W A S D` to drive, `Space` for the
 
 ## What exists today
 
-- A playable browser prototype: endless procedural city, traffic, day and night, wet-road reflections, taxi fast travel, and a survey map that fills in as you explore.
+- A playable browser prototype: endless procedural city, traffic, day and night, wet-road reflections and taxi fast travel.
 - The website, in English, Chinese, Hindi, Spanish and Arabic.
 - The rules for contributing, written for people and coding agents.
 

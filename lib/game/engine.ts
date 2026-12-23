@@ -14,7 +14,6 @@ export type Hud = {
   district: string;
   onFoot: boolean;
   nearCar: boolean;
-  surveyed: number;
   x: number;
   z: number;
   heading: number;
@@ -29,13 +28,11 @@ const TRAFFIC = 96;
 const PARKED_REACH = 3; // blocks
 const PARKED = (2 * PARKED_REACH + 1) ** 2 * 9 * 2; // every possible bay, so no street runs out
 const LANE = 2.35;
-const SAVE_KEY = "grand-world:survey";
 const PAINTS = [0x17191b, 0x8d9296, 0xc9c9c4, 0x1f2f3d, 0x3a120c, 0x31372f, 0x6d6457, 0x0f1b22];
 
 type TrafficCar = { axis: 0 | 1; street: number; dir: 1 | -1; pos: number; speed: number; x: number; z: number };
 
 export class Game {
-  readonly surveyed = new Set<string>();
   onHud: (h: Hud) => void = () => {};
   /** Combined with the keyboard, for touch controls. */
   readonly touch: Input = { throttle: 0, steer: 0, brake: false };
@@ -120,7 +117,6 @@ export class Game {
     this.hour = opts.spawn?.hour ?? this.hour;
 
     this.build();
-    this.load();
     // Photo captures settle traffic into a repeatable arrangement, then hold it.
     if (opts.frozen) for (let n = 0; n < 150; n++) this.moveTraffic((this.clock += 1 / 30) && 1 / 30);
 
@@ -202,23 +198,6 @@ export class Game {
   look2(dx: number, dy: number) {
     this.walker.yaw -= dx * 0.0032;
     this.walker.pitch = Math.max(-1.2, Math.min(1.2, this.walker.pitch - dy * 0.0032));
-  }
-
-  save() {
-    try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify([...this.surveyed].slice(-6000)));
-    } catch {
-      // Storage can be blocked in private windows; the session still plays.
-    }
-  }
-
-  private load() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(SAVE_KEY) ?? "[]");
-      if (Array.isArray(raw)) for (const k of raw) if (typeof k === "string") this.surveyed.add(k);
-    } catch {
-      // A corrupt or blocked save starts a fresh survey.
-    }
   }
 
   private onKey = (e: KeyboardEvent) => {
@@ -860,8 +839,6 @@ export class Game {
       this.center = { i: ci, j: cj };
       this.populate(ci, cj);
       this.road.position.set(ci * BLOCK, 0, cj * BLOCK);
-      for (const [a, b] of [[0, 0], [-1, 0], [0, -1], [-1, -1]]) this.surveyed.add(`${ci + a + (eye.x / BLOCK - ci > 0.5 ? 1 : 0)},${cj + b + (eye.z / BLOCK - cj > 0.5 ? 1 : 0)}`);
-      this.save();
     }
     this.placeCars();
     this.moveCamera(dt);
@@ -878,7 +855,6 @@ export class Game {
         district: districtName(ci, cj),
         onFoot: this.onFoot,
         nearCar: Math.hypot(this.walker.x - this.pos.x, this.walker.z - this.pos.z) < 5,
-        surveyed: this.surveyed.size,
         x: eye.x,
         z: eye.z,
         heading: this.onFoot ? this.walker.yaw : this.heading,

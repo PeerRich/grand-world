@@ -28,7 +28,7 @@ export const es: Dict = {
         { t: "Grand World Online", d: "Mundo compartido, facciones y guerras de territorio. Requiere cuenta.", s: "2027" },
       ],
     },
-    fog: { title: "Casi todo el planeta sigue bajo la niebla", body: "Cada cuadro gris es terreno que nadie ha modelado todavía. Termina un sector y su niebla se levanta para todos.", cta: "Abrir el mapa" },
+    fog: { title: "Casi todo el planeta sigue bajo la niebla", body: "Cada cuadro gris es terreno que nadie ha modelado todavía. Termina un sector y su niebla desaparece del mapa.", cta: "Abrir el mapa" },
     earn: {
       title: "Construye el mundo y gana créditos",
       new: { t: "Modela territorio nuevo", d: "La tarifa completa. Las recompensas llegan al doble donde nadie ha reclamado nada." },
@@ -111,7 +111,7 @@ export const es: Dict = {
     ],
     apply: "Únete a la fundación", applyBody: "Buscamos miembros fundadores dispuestos a trabajar. Las solicitudes las leen personas.",
   },
-  waitlist: { title: "Estate ahí cuando se levante la niebla", lead: "Un correo cuando abra Grand World Online y otro cuando salga la página de Steam. No enviaremos nada más." },
+  waitlist: { title: "Estate ahí cuando se abra el mundo", lead: "Un correo cuando abra Grand World Online y otro cuando salga la página de Steam. No enviaremos nada más." },
   form: {
     email: "Correo electrónico", emailHint: "tu@ejemplo.com", platforms: "¿Dónde vas a jugar?", browser: "Navegador", join: "Unirme a la lista", steam: "Lista de espera en Steam", steamNote: "La página de Steam aún no está publicada. Te escribiremos cuando puedas añadirlo a tu lista de deseados.",
     joined: "Ya estás en la lista.", joinedSteam: "Ya estás en la lista. Te escribiremos cuando abra la página de Steam.",
@@ -121,9 +121,9 @@ export const es: Dict = {
     privacy: "Guardamos lo que escribes, tu idioma y la fecha de registro en una base de datos de Upstash, y solo lo usamos para escribirte sobre Grand World. Para evitar abusos, conservamos un hash de tu dirección IP durante diez minutos.",
   },
   play: {
-    loading: "Construyendo la ciudad…", start: "Empezar a conducir", title: "Prototipo de Grand World", intro: "La ciudad no tiene límites. Recorre cualquier calle para levantar la niebla de tu mapa.", keys: { drive: "Conducir", brake: "Freno de mano", foot: "Subir o bajar", map: "Mapa de taxis", time: "Avanzar tres horas" },
+    loading: "Construyendo la ciudad…", start: "Empezar a conducir", title: "Prototipo de Grand World", intro: "La ciudad no tiene límites. Conduce por donde quieras o cruza la ciudad en taxi.", keys: { drive: "Conducir", brake: "Freno de mano", foot: "Subir o bajar", map: "Mapa de taxis", time: "Avanzar tres horas" },
     unsupported: "Este navegador no puede iniciar WebGL 2, necesario para el prototipo. Prueba una versión actual de Chrome, Edge, Firefox o Safari con la aceleración por hardware activada.",
-    surveyed: "{n} manzanas exploradas", taxi: "Taxi", taxiHelp: "Elige cualquier manzana. El viaje consume tiempo del juego.", exit: "Salir", walk: "Bajar", enter: "Subir", brake: "Freno", gas: "Avanzar", reverse: "Atrás", left: "Izquierda", right: "Derecha", forward: "Andar", back: "Atrás", time: "Avanzar tiempo", resume: "Continuar", kmh: "km/h", block: "Manzana {x}, {y}", look: "Arrastra para mirar",
+    taxi: "Taxi", taxiHelp: "Elige cualquier manzana. El viaje consume tiempo del juego.", exit: "Salir", walk: "Bajar", enter: "Subir", brake: "Freno", gas: "Avanzar", reverse: "Atrás", left: "Izquierda", right: "Derecha", forward: "Andar", back: "Atrás", time: "Avanzar tiempo", resume: "Continuar", kmh: "km/h", block: "Manzana {x}, {y}", look: "Arrastra para mirar",
   },
   footer: { tagline: "Un mundo original y de código abierto. Sin relación con ningún otro juego ni editora.", license: "Licencia MIT", source: "Código fuente", rules: "Reglas de contribución", data: "Costas: Natural Earth, dominio público" },
   notFound: { title: "Este sector no está en el mapa", body: "La página no existe o ha cambiado de sitio.", cta: "Volver al inicio" },

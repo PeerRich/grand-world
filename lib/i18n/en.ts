@@ -26,7 +26,7 @@ export const en = {
         { t: "Grand World Online", d: "Shared world, factions and turf wars. Needs an account.", s: "2027" },
       ],
     },
-    fog: { title: "Most of the planet is still under fog", body: "Every grey square is land nobody has modeled yet. Finish a sector and its fog lifts for every player.", cta: "Open the map" },
+    fog: { title: "Most of the planet is still under fog", body: "Every grey square is land nobody has modeled yet. Finish a sector and it clears from the map.", cta: "Open the map" },
     earn: {
       title: "Build the world, earn credits",
       new: { t: "Model new territory", d: "The full rate. Bounties go up to double in places nobody has claimed." },
@@ -109,7 +109,7 @@ export const en = {
     ],
     apply: "Join the foundation", applyBody: "We are looking for founding members who will do some of the work. Applications are read by people.",
   },
-  waitlist: { title: "Be there when the fog lifts", lead: "One email when Grand World Online opens, one when the Steam page goes live. That is all we will send." },
+  waitlist: { title: "Be there when the world opens", lead: "One email when Grand World Online opens, one when the Steam page goes live. That is all we will send." },
   form: {
     email: "Email", emailHint: "you@example.com", platforms: "Where will you play?", browser: "Browser", join: "Join waitlist", steam: "Waitlist on Steam", steamNote: "The Steam page is not live yet. We will email you when you can wishlist it.",
     joined: "You are on the list.", joinedSteam: "You are on the list. We will email you when the Steam page opens.",
@@ -119,9 +119,9 @@ export const en = {
     privacy: "We store what you enter, your language and the sign-up time in an Upstash database, and only use it to contact you about Grand World. A hashed IP address is kept for ten minutes to stop abuse.",
   },
   play: {
-    loading: "Building the city…", start: "Start driving", title: "Grand World prototype", intro: "The city has no edge. Drive any street to lift the fog on your survey map.", keys: { drive: "Drive", brake: "Handbrake", foot: "Get in or out", map: "Taxi map", time: "Skip three hours" },
+    loading: "Building the city…", start: "Start driving", title: "Grand World prototype", intro: "The city has no edge. Drive anywhere, or take a taxi across town.", keys: { drive: "Drive", brake: "Handbrake", foot: "Get in or out", map: "Taxi map", time: "Skip three hours" },
     unsupported: "This browser cannot start WebGL 2, which the prototype needs. Try a current version of Chrome, Edge, Firefox or Safari with hardware acceleration on.",
-    surveyed: "{n} blocks surveyed", taxi: "Taxi", taxiHelp: "Choose any block. The meter runs in game time.", exit: "Leave", walk: "Get out", enter: "Get in", brake: "Brake", gas: "Go", reverse: "Back", left: "Left", right: "Right", forward: "Walk", back: "Back", time: "Skip time", resume: "Resume", kmh: "km/h", block: "Block {x}, {y}", look: "Drag to look around",
+    taxi: "Taxi", taxiHelp: "Choose any block. The meter runs in game time.", exit: "Leave", walk: "Get out", enter: "Get in", brake: "Brake", gas: "Go", reverse: "Back", left: "Left", right: "Right", forward: "Walk", back: "Back", time: "Skip time", resume: "Resume", kmh: "km/h", block: "Block {x}, {y}", look: "Drag to look around",
   },
   footer: { tagline: "An original, open-source world. Not affiliated with any other game or publisher.", license: "MIT license", source: "Source code", rules: "Contribution rules", data: "Coastlines: Natural Earth, public domain" },
   notFound: { title: "This sector is not on the map", body: "The page does not exist, or it moved.", cta: "Back to the start" },

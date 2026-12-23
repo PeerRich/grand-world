@@ -28,7 +28,7 @@ export const zh: Dict = {
         { t: "Grand World Online", d: "共享世界、帮派与地盘战。需要账号。", s: "2027" },
       ],
     },
-    fog: { title: "地球的大部分仍在迷雾之中", body: "每个灰色方格都是还没有人建模的土地。完成一个区块，那里的迷雾就会为所有玩家散去。", cta: "打开地图" },
+    fog: { title: "地球的大部分仍在迷雾之中", body: "每个灰色方格都是还没有人建模的土地。完成一个区块，地图上那里的迷雾就会散去。", cta: "打开地图" },
     earn: {
       title: "建造世界，赚取积分",
       new: { t: "为新区域建模", d: "按全额计算。无人认领的地方，赏金最高可翻倍。" },
@@ -111,7 +111,7 @@ export const zh: Dict = {
     ],
     apply: "加入基金会", applyBody: "我们在寻找愿意动手做事的创始成员。每份申请都由真人阅读。",
   },
-  waitlist: { title: "迷雾散去时，你要在场", lead: "Grand World Online 开放时一封邮件，Steam 页面上线时一封邮件。除此之外什么都不发。" },
+  waitlist: { title: "世界开放时，你要在场", lead: "Grand World Online 开放时一封邮件，Steam 页面上线时一封邮件。除此之外什么都不发。" },
   form: {
     email: "电子邮箱", emailHint: "you@example.com", platforms: "你会在哪里玩？", browser: "浏览器", join: "加入候补名单", steam: "加入 Steam 候补", steamNote: "Steam 页面尚未上线。可以加入愿望单时，我们会发邮件通知你。",
     joined: "你已加入名单。", joinedSteam: "你已加入名单。Steam 页面开放时，我们会发邮件通知你。",
@@ -121,9 +121,9 @@ export const zh: Dict = {
     privacy: "你填写的内容、语言和登记时间会保存在 Upstash 数据库中，仅用于就 Grand World 与你联系。为防止滥用，经哈希处理的 IP 地址会保留十分钟。",
   },
   play: {
-    loading: "正在建造城市…", start: "开始驾驶", title: "Grand World 原型", intro: "这座城市没有边界。开过任何一条街，都会揭开勘测地图上的迷雾。", keys: { drive: "驾驶", brake: "手刹", foot: "上车或下车", map: "出租车地图", time: "跳过三小时" },
+    loading: "正在建造城市…", start: "开始驾驶", title: "Grand World 原型", intro: "这座城市没有边界。想去哪里就开到哪里，也可以乘出租车穿过全城。", keys: { drive: "驾驶", brake: "手刹", foot: "上车或下车", map: "出租车地图", time: "跳过三小时" },
     unsupported: "此浏览器无法启动原型所需的 WebGL 2。请使用新版 Chrome、Edge、Firefox 或 Safari，并开启硬件加速。",
-    surveyed: "已勘测 {n} 个街区", taxi: "出租车", taxiHelp: "选择任意街区。行程会消耗游戏内时间。", exit: "离开", walk: "下车", enter: "上车", brake: "刹车", gas: "前进", reverse: "后退", left: "左转", right: "右转", forward: "步行", back: "后退", time: "跳过时间", resume: "继续", kmh: "公里/时", block: "街区 {x}, {y}", look: "拖动以环顾四周",
+    taxi: "出租车", taxiHelp: "选择任意街区。行程会消耗游戏内时间。", exit: "离开", walk: "下车", enter: "上车", brake: "刹车", gas: "前进", reverse: "后退", left: "左转", right: "右转", forward: "步行", back: "后退", time: "跳过时间", resume: "继续", kmh: "公里/时", block: "街区 {x}, {y}", look: "拖动以环顾四周",
   },
   footer: { tagline: "原创的开源世界。与任何其他游戏或发行商均无关联。", license: "MIT 许可证", source: "源代码", rules: "贡献规则", data: "海岸线数据：Natural Earth，公有领域" },
   notFound: { title: "这个区块不在地图上", body: "页面不存在，或者已经移动。", cta: "回到首页" },

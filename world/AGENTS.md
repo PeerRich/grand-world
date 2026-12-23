@@ -16,15 +16,17 @@ Read [`/AGENTS.md`](../AGENTS.md) first. This file covers everything in `/world`
 
 ## Fog of war
 
+Fog of war shows how much of the planet has been built. It belongs to map creation, not to gameplay: it marks land nobody has modeled yet, and it never hides anything from somebody who is playing.
+
 A sector is in one of three states.
 
-| State | Player sees | Enters when |
+| State | On the world map | Enters when |
 | --- | --- | --- |
-| `fog` | Grey land on the map, haze at the edge of the world | default |
-| `claimed` | Outlined on the map | a claim issue is accepted |
-| `modeled` | Full color, can be entered | the pull request is merged |
+| `fog` | Grey | default |
+| `claimed` | Outlined | a claim issue is accepted |
+| `modeled` | Full color, playable | the pull request is merged |
 
-Fog lifts for everybody at once. It is never sold, timed or used to push a player into paying. A sector that borders fog needs an ending that makes sense: haze, a hill, a closed gate, water. No invisible walls.
+Fog clears when the work is merged, never because a player drove there, waited or paid. Do not add personal exploration fog to the game: its maps show every modeled block from the start. A sector that borders unmodeled land needs an ending that makes sense: haze, a hill, a closed gate, water. No invisible walls.
 
 ## Truth and overrides
 

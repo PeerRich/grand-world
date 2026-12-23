@@ -117,7 +117,6 @@ export function GameClient({ t, locale, home }: { t: T; locale: Locale; home: st
           <div className="pointer-events-none absolute top-0 left-0 p-[max(1rem,env(safe-area-inset-top))] [text-shadow:0_1px_6px_#000c]">
             <p className="heading text-2xl sm:text-3xl">{hud.district}</p>
             <p className="font-semibold tabular-nums">{clock}</p>
-            <p className="text-sm">{fill(t.surveyed, { n: num(locale, hud.surveyed) })}</p>
           </div>
           <div className="absolute top-0 right-0 flex gap-2 p-[max(1rem,env(safe-area-inset-top))]">
             <HudButton label={t.time} onClick={skipTime}><ClockIcon /></HudButton>
@@ -130,7 +129,7 @@ export function GameClient({ t, locale, home }: { t: T; locale: Locale; home: st
               <Pad label={t.left} set={(on) => game.current && (game.current.touch.steer = on ? 1 : 0)}><ArrowLeftIcon /></Pad>
               <Pad label={t.right} set={(on) => game.current && (game.current.touch.steer = on ? -1 : 0)}><ArrowRightIcon /></Pad>
             </div>
-            <div className="pointer-coarse:hidden"><MiniMap game={game} hud={hud} /></div>
+            <div className="pointer-coarse:hidden"><MiniMap hud={hud} /></div>
             <div className="flex flex-col items-end gap-3">
               {!hud.onFoot && (
                 <p className="text-right [text-shadow:0_1px_6px_#000c]"><span className="display text-6xl tabular-nums sm:text-7xl">{num(locale, Math.round(hud.speed))}</span> <span className="font-semibold">{t.kmh}</span></p>
@@ -161,7 +160,7 @@ export function GameClient({ t, locale, home }: { t: T; locale: Locale; home: st
               </div>
               <Dialog.Close aria-label={t.resume} className={button({ variant: "ghost", size: "icon" })}><XIcon /></Dialog.Close>
             </div>
-            {hud && <TaxiGrid game={game} hud={hud} label={t.block} onPick={ride} />}
+            {hud && <TaxiGrid hud={hud} label={t.block} onPick={ride} />}
           </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>
@@ -191,15 +190,14 @@ function Pad({ label, set, wide, children }: { label: string; set: (on: boolean)
   );
 }
 
-function shade(i: number, j: number, seen: boolean) {
-  if (!seen) return "var(--raised)";
+function shade(i: number, j: number) {
   const b = blockAt(i, j);
   if (b.park) return "#3d7a55";
   const top = Math.max(...b.boxes.map((x) => x.y + x.h));
   return `hsl(36 ${40 + Math.min(40, top * 0.25)}% ${34 + Math.min(30, top * 0.18)}%)`;
 }
 
-function MiniMap({ game, hud }: { game: React.RefObject<Game | null>; hud: Hud }) {
+function MiniMap({ hud }: { hud: Hud }) {
   const px = hud.x / BLOCK;
   const pz = hud.z / BLOCK;
   const ci = Math.floor(px);
@@ -208,13 +206,13 @@ function MiniMap({ game, hud }: { game: React.RefObject<Game | null>; hud: Hud }
   for (let i = ci - 3; i <= ci + 3; i++) for (let j = cj - 3; j <= cj + 3; j++) cells.push([i, j]);
   return (
     <svg aria-hidden="true" className="size-40 rounded-md border border-foreground/30 bg-ink/85" viewBox={`${px - 2.4} ${pz - 2.4} 4.8 4.8`}>
-      {cells.map(([i, j]) => <rect fill={shade(i, j, game.current?.surveyed.has(`${i},${j}`) ?? false)} height=".8" key={`${i},${j}`} width=".8" x={i + 0.1} y={j + 0.1} />)}
+      {cells.map(([i, j]) => <rect fill={shade(i, j)} height=".8" key={`${i},${j}`} width=".8" x={i + 0.1} y={j + 0.1} />)}
       <path d="M0 .26L.17 -.2L0 -.1L-.17 -.2Z" fill="var(--foreground)" stroke="var(--ink)" strokeWidth=".05" transform={`translate(${px} ${pz}) rotate(${(-hud.heading * 180) / Math.PI})`} />
     </svg>
   );
 }
 
-function TaxiGrid({ game, hud, label, onPick }: { game: React.RefObject<Game | null>; hud: Hud; label: string; onPick: (i: number, j: number) => void }) {
+function TaxiGrid({ hud, label, onPick }: { hud: Hud; label: string; onPick: (i: number, j: number) => void }) {
   const ci = Math.floor(hud.x / BLOCK);
   const cj = Math.floor(hud.z / BLOCK);
   const n = REACH * 2 + 1;
@@ -231,7 +229,7 @@ function TaxiGrid({ game, hud, label, onPick }: { game: React.RefObject<Game | n
             className="aspect-square cursor-pointer outline-none transition-[filter] hover:brightness-150 focus-visible:ring-2 focus-visible:ring-foreground aria-[current]:ring-2 aria-[current]:ring-foreground"
             key={k}
             onClick={() => onPick(i, j)}
-            style={{ background: shade(i, j, game.current?.surveyed.has(`${i},${j}`) ?? false) }}
+            style={{ background: shade(i, j) }}
             type="button"
           />
         );
