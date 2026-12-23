@@ -1,10 +1,12 @@
 import { CheckIcon, XIcon } from "lucide-react";
+import Link from "next/link";
 import { CouncilReview } from "@/components/site/council-review";
 import { Estimator } from "@/components/site/estimator";
 import { GitHubMark } from "@/components/site/logo";
 import { CryptoRule, PageIntro, Shell } from "@/components/site/shell";
 import { button } from "@/components/ui/button";
 import { PASS } from "@/lib/economy";
+import { href } from "@/lib/i18n/config";
 import { fill } from "@/lib/i18n/fill";
 import { load, pageMetadata } from "@/lib/metadata";
 import { blob, REPO } from "@/lib/site";
@@ -20,7 +22,10 @@ export default async function Contribute({ params }: { params: Promise<{ locale:
   return (
     <Shell locale={locale} page="contribute" t={t}>
       <PageIntro lead={c.lead} title={c.title}>
-        <a className={button({ className: "mt-8" })} href={REPO}><GitHubMark />{t.common.repo}</a>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a className={button()} href={REPO}><GitHubMark />{t.common.repo}</a>
+          <Link className={button({ variant: "outline" })} href={href(locale, "fund")}>{c.fundCta}</Link>
+        </div>
       </PageIntro>
 
       <section className="wrap pb-20 sm:pb-28">
