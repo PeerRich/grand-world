@@ -4,7 +4,6 @@
 
 ![A dark coupé on a wet city street at dusk, captured in the browser prototype](public/images/og.jpg)
 
-This picture comes from the browser prototype in this repository. The city, the car, the light and the rain-soaked road are all generated in code.
 
 ## Run it
 
