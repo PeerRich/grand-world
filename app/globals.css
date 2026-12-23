@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark, .dark *));
+
+/* Colours are sampled from the prototype at dusk: wet asphalt, sodium lamps,
+   the green of a signal and the red of a tail light. */
+:root {
+  --ink: #0a1012;
+  --background: #0d1417;
+  --surface: #142024;
+  --raised: #1b2a2f;
+  --line: #2a3c42;
+  --foreground: #edf1ee;
+  --muted: #a3b3b4;
+  --sodium: #f2a541;
+  --sodium-bright: #ffbd66;
+  --signal: #52c39c;
+  --brake: #ff7a5c;
+  --fog-1: #1c292e;
+  --fog-2: #243338;
+  --fog-3: #2f4147;
+  --font-body: var(--font-archivo), system-ui, sans-serif;
+}
+:lang(zh) { --font-body: var(--font-archivo), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+:lang(hi) { --font-body: var(--font-archivo), var(--font-anek), "Noto Sans Devanagari", sans-serif; }
+:lang(ar) { --font-body: var(--font-alexandria), "Noto Kufi Arabic", "Geeza Pro", sans-serif; }
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-border: var(--line);
+  --color-input: #4b6168;
+  --color-ring: var(--sodium);
+  --color-primary: var(--sodium);
+  --color-primary-foreground: var(--ink);
+  --color-sodium: var(--sodium);
+  --color-sodium-bright: var(--sodium-bright);
+  --color-signal: var(--signal);
+  --color-brake: var(--brake);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-accent: var(--raised);
+  --color-accent-foreground: var(--foreground);
+  --color-muted: var(--raised);
+  --color-muted-foreground: var(--muted);
+  --color-destructive: var(--brake);
+  --color-destructive-foreground: var(--brake);
+  --font-sans: var(--font-body);
+  --radius: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-md: 0.1875rem;
+  --radius-sm: 0.125rem;
+  --breakpoint-xs: 27rem;
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { color-scheme: dark; background: var(--background); -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--sodium); color: var(--ink); }
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :where(a, summary):focus-visible { outline: 2px solid var(--sodium); outline-offset: 3px; border-radius: 2px; }
+}
+
+/* Unlayered, so it wins over the utility class. */
+:lang(ar) .tabular-nums { font-variant-numeric: proportional-nums; }
+
+@utility wrap { margin-inline: auto; width: min(100% - 2.5rem, 80rem); }
+@utility display {
+  font-weight: 780; font-stretch: 118%; letter-spacing: -0.028em; line-height: 0.98;
+  &:lang(zh) { letter-spacing: 0; line-height: 1.16; font-weight: 700; }
+  &:lang(hi) { letter-spacing: 0; line-height: 1.22; font-weight: 700; }
+  &:lang(ar) { letter-spacing: 0; line-height: 1.42; padding-bottom: .08em; font-weight: 700; }
+}
+@utility heading {
+  font-weight: 720; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.08;
+  &:lang(zh) { letter-spacing: 0; line-height: 1.3; }
+  &:lang(hi) { letter-spacing: 0; line-height: 1.35; }
+  &:lang(ar) { letter-spacing: 0; line-height: 1.45; }
+}
+@utility field {
+  width: 100%; border-radius: var(--radius); border: 1px solid #4b6168; background: var(--ink); color: var(--foreground);
+  min-height: 3rem; padding: 0.7rem 0.85rem; font-size: 1rem; line-height: 1.5; outline: none;
+  &::placeholder { color: #8a9c9e; }
+  &:hover { border-color: #6d858c; }
+  &:focus-visible { border-color: var(--sodium); box-shadow: 0 0 0 1px var(--sodium); }
+  &[aria-invalid="true"] { border-color: var(--brake); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

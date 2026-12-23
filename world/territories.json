@@ -1,0 +1,28 @@
+{
+  "status": "sample",
+  "note": "Pre-alpha sample data. Real values replace it when the first sector merges.",
+  "factions": {
+    "lamplighters": { "color": "#f2a541" },
+    "tideworks": { "color": "#3fa7a0" },
+    "redledger": { "color": "#e2583a" },
+    "nightshift": { "color": "#8fb0cf" },
+    "ninthmeridian": { "color": "#a9bf55" }
+  },
+  "territories": [
+    { "id": "lisbon", "lat": 38.72, "lon": -9.14, "size": 13, "modeled": 72, "contributors": 214, "faction": "lamplighters", "status": "held", "bounty": 1.1 },
+    { "id": "berlin", "lat": 52.52, "lon": 13.4, "size": 16, "modeled": 58, "contributors": 187, "faction": "nightshift", "status": "contested", "challenger": "redledger", "bounty": 1.75 },
+    { "id": "istanbul", "lat": 41.01, "lon": 28.98, "size": 15, "modeled": 34, "contributors": 96, "faction": "tideworks", "status": "held", "bounty": 1.25 },
+    { "id": "cairo", "lat": 30.04, "lon": 31.24, "size": 14, "modeled": 21, "contributors": 61, "faction": "ninthmeridian", "status": "held", "bounty": 1.4 },
+    { "id": "lagos", "lat": 6.52, "lon": 3.38, "size": 15, "modeled": 27, "contributors": 73, "faction": "tideworks", "status": "contested", "challenger": "lamplighters", "bounty": 1.75 },
+    { "id": "nairobi", "lat": -1.29, "lon": 36.82, "size": 14, "modeled": 9, "contributors": 18, "faction": null, "status": "open", "bounty": 2 },
+    { "id": "mumbai", "lat": 19.08, "lon": 72.88, "size": 16, "modeled": 46, "contributors": 158, "faction": "redledger", "status": "held", "bounty": 1.2 },
+    { "id": "shanghai", "lat": 31.23, "lon": 121.47, "size": 16, "modeled": 41, "contributors": 143, "faction": "ninthmeridian", "status": "held", "bounty": 1.2 },
+    { "id": "tokyo", "lat": 35.68, "lon": 139.69, "size": 12, "modeled": 81, "contributors": 302, "faction": "nightshift", "status": "contested", "challenger": "tideworks", "bounty": 1.6 },
+    { "id": "jakarta", "lat": -6.21, "lon": 106.85, "size": 11, "modeled": 12, "contributors": 24, "faction": null, "status": "open", "bounty": 2 },
+    { "id": "sydney", "lat": -33.87, "lon": 151.21, "size": 14, "modeled": 38, "contributors": 82, "faction": "lamplighters", "status": "held", "bounty": 1.25 },
+    { "id": "saopaulo", "lat": -23.55, "lon": -46.63, "size": 17, "modeled": 49, "contributors": 131, "faction": "redledger", "status": "contested", "challenger": "ninthmeridian", "bounty": 1.75 },
+    { "id": "mexicocity", "lat": 19.43, "lon": -99.13, "size": 14, "modeled": 33, "contributors": 88, "faction": "tideworks", "status": "held", "bounty": 1.25 },
+    { "id": "chicago", "lat": 41.88, "lon": -87.63, "size": 18, "modeled": 64, "contributors": 196, "faction": "nightshift", "status": "held", "bounty": 1.1 },
+    { "id": "vancouver", "lat": 49.28, "lon": -122.9, "size": 14, "modeled": 6, "contributors": 11, "faction": null, "status": "open", "bounty": 2 }
+  ]
+}
