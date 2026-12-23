@@ -9,11 +9,14 @@
         "@upstash/redis": "^1.41.1",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
+        "leaflet": "^1.9.4",
         "lucide-react": "^1.96.0",
         "next": "^16.5.3",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
+        "react-leaflet": "^5.0.0",
         "server-only": "^0.0.1",
+        "stripe": "^23.4.0",
         "tailwind-merge": "^3.7.3",
         "three": "^0.188.0",
       },
@@ -21,6 +24,7 @@
         "@tailwindcss/postcss": "^4.3.5",
         "@types/bun": "^1.5.0",
         "@types/d3-geo": "^3.1.1",
+        "@types/leaflet": "^1.9.23",
         "@types/node": "^26.6.12",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
@@ -161,6 +165,8 @@
 
     "@next/swc-win32-x64-msvc": ["@next/swc-win32-x64-msvc@16.5.3", "", { "os": "win32", "cpu": "x64" }, "sha512-TwnpMTU8jLdN/bPCQpCebVV/8piHpVtp8hbKWoowMWNJnclFgWAgO9kfdqiFTes8E7CofNZSgOL6rgHh8NodUA=="],
 
+    "@react-leaflet/core": ["@react-leaflet/core@3.0.0", "", { "peerDependencies": { "leaflet": "^1.9.0", "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-3EWmekh4Nz+pGcr+xjf0KNyYfC3U2JjnkWsh0zcqaexYqmmB5ZhH37kz41JXGmKzpaMZCnPofBBm64i+YrEvGQ=="],
+
     "@swc/helpers": ["@swc/helpers@0.5.24", "", {}, "sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg=="],
 
     "@tailwindcss/node": ["@tailwindcss/node@4.3.5", "", { "dependencies": { "@jridgewell/remapping": "^2.3.5", "enhanced-resolve": "^5.24.5", "jiti": "^2.7.0", "lightningcss": "1.33.0", "magic-string": "^1.1.0", "source-map-js": "^1.2.1", "tailwindcss": "4.3.5" } }, "sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g=="],
@@ -200,6 +206,8 @@
     "@types/d3-geo": ["@types/d3-geo@3.1.1", "", { "dependencies": { "@types/geojson": "*" } }, "sha512-65Emv9fQiQQqphLlRkuQ5ypPsOmWPhtBGCMv61JDPEPMvsx+gzhGf74yw1a78xFKPj6zw4AgQICJoQv0vK9M2w=="],
 
     "@types/geojson": ["@types/geojson@7946.0.16", "", {}, "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg=="],
+
+    "@types/leaflet": ["@types/leaflet@1.9.23", "", { "dependencies": { "@types/geojson": "*" } }, "sha512-rpvCoR7fQ2I4tFGIDjuyRAXl25e9YiJ9eE7AdJY5aJF8tkgg4ph3fRb9zafM6ZB1YO5LYziZQwh/vW3IOat/+Q=="],
 
     "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
 
@@ -293,6 +301,8 @@
 
     "jiti": ["jiti@2.7.0", "", { "bin": { "jiti": "lib/jiti-cli.mjs" } }, "sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ=="],
 
+    "leaflet": ["leaflet@1.9.4", "", {}, "sha512-nxS1ynzJOmOlHp+iL3FyWqK89GtNL8U8rvlMOsQdTTssxZwCXh8N2NB3GDQOL+YR3XnWyZAxwQixURb+FA74PA=="],
+
     "lightningcss": ["lightningcss@1.33.0", "", { "dependencies": { "detect-libc": "^2.0.3" }, "optionalDependencies": { "lightningcss-android-arm64": "1.33.0", "lightningcss-darwin-arm64": "1.33.0", "lightningcss-darwin-x64": "1.33.0", "lightningcss-freebsd-x64": "1.33.0", "lightningcss-linux-arm-gnueabihf": "1.33.0", "lightningcss-linux-arm64-gnu": "1.33.0", "lightningcss-linux-arm64-musl": "1.33.0", "lightningcss-linux-x64-gnu": "1.33.0", "lightningcss-linux-x64-musl": "1.33.0", "lightningcss-win32-arm64-msvc": "1.33.0", "lightningcss-win32-x64-msvc": "1.33.0" } }, "sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA=="],
 
     "lightningcss-android-arm64": ["lightningcss-android-arm64@1.33.0", "", { "os": "android", "cpu": "arm64" }, "sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg=="],
@@ -335,6 +345,8 @@
 
     "react-dom": ["react-dom@19.3.1", "", { "dependencies": { "scheduler": "^0.28.0" }, "peerDependencies": { "react": "^19.3.1" } }, "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="],
 
+    "react-leaflet": ["react-leaflet@5.0.0", "", { "dependencies": { "@react-leaflet/core": "^3.0.0" }, "peerDependencies": { "leaflet": "^1.9.0", "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-CWbTpr5vcHw5bt9i4zSlPEVQdTVcML390TjeDG0cK59z1ylexpqC6M1PJFjV8jD7CF+ACBFsLIDs6DRMoLEofw=="],
+
     "reselect": ["reselect@5.4.0", "", {}, "sha512-ctMQkknXkJENJBshtyFPQ649/icfW2AwdPI5yKPUaRXeCgjm0a+TSfVv+KCin5BrvMp6j58VCnfU4gDXiFEQEQ=="],
 
     "scheduler": ["scheduler@0.28.0", "", {}, "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw=="],
@@ -346,6 +358,8 @@
     "sharp": ["sharp@0.35.6", "", { "dependencies": { "@img/colour": "^1.1.0", "detect-libc": "^2.1.2", "semver": "^7.8.6" }, "optionalDependencies": { "@img/sharp-darwin-arm64": "0.35.6", "@img/sharp-darwin-x64": "0.35.6", "@img/sharp-freebsd-wasm32": "0.35.6", "@img/sharp-libvips-darwin-arm64": "1.3.5", "@img/sharp-libvips-darwin-x64": "1.3.5", "@img/sharp-libvips-linux-arm": "1.3.5", "@img/sharp-libvips-linux-arm64": "1.3.5", "@img/sharp-libvips-linux-ppc64": "1.3.5", "@img/sharp-libvips-linux-riscv64": "1.3.5", "@img/sharp-libvips-linux-s390x": "1.3.5", "@img/sharp-libvips-linux-x64": "1.3.5", "@img/sharp-libvips-linuxmusl-arm64": "1.3.5", "@img/sharp-libvips-linuxmusl-x64": "1.3.5", "@img/sharp-linux-arm": "0.35.6", "@img/sharp-linux-arm64": "0.35.6", "@img/sharp-linux-ppc64": "0.35.6", "@img/sharp-linux-riscv64": "0.35.6", "@img/sharp-linux-s390x": "0.35.6", "@img/sharp-linux-x64": "0.35.6", "@img/sharp-linuxmusl-arm64": "0.35.6", "@img/sharp-linuxmusl-x64": "0.35.6", "@img/sharp-webcontainers-wasm32": "0.35.6", "@img/sharp-win32-arm64": "0.35.6", "@img/sharp-win32-ia32": "0.35.6", "@img/sharp-win32-x64": "0.35.6" } }, "sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA=="],
 
     "source-map-js": ["source-map-js@1.3.0", "", {}, "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q=="],
+
+    "stripe": ["stripe@23.4.0", "", { "peerDependencies": { "@types/node": ">=20" }, "optionalPeers": ["@types/node"] }, "sha512-9TCSxe0M1pQheiq1CwF0at7AOLZn3FWQma5KOk3k239jNZRMbknTsMeNPQO2xCxXEzDAoYn9LNznScfroZq91A=="],
 
     "styled-jsx": ["styled-jsx@5.1.6", "", { "dependencies": { "client-only": "0.0.1" }, "peerDependencies": { "react": ">= 16.8.0 || 17.x.x || ^18.0.0-0 || ^19.0.0-0" } }, "sha512-qSVyDTeMotdvQYoHWLNGwRFJHC+i+ZvdBRYosOFgC+Wg1vx4frN2/RG/NA7SYqqvKNLf39P2LSRA2pu6n0XYZA=="],
 

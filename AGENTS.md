@@ -25,6 +25,7 @@ Be accurate about what exists. Do not describe planned features as finished in c
 | Browser prototype (`lib/game`) | Works. WebGL 2, procedural city, driving, walking, traffic, taxi, time of day |
 | Website (`app`, `components`) | Works. Five languages |
 | Territory data (`world/territories.json`) | Sample data, labeled as such on the site |
+| Area funding (`/fund`, Stripe Checkout) | Works once Stripe keys are set. Records a paid polygon. Does not generate the sector |
 | First real sector, sector loader, WebGPU and Unreal targets | Not started |
 | Grand World Online, accounts, credit ledger | Not started |
 
@@ -166,7 +167,7 @@ They are not one now and there will never be one. Credits cannot be bought, sold
 - Site text lives in `lib/i18n`. Adding a string means adding it in all five languages, and the types enforce it.
 - Interactive elements work with a keyboard and a touch screen, and respect reduced motion.
 - Layout uses logical properties (`ms`, `pe`, `start`), because Arabic runs right to left.
-- Never commit secrets. The site reads `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` from the environment.
+- Never commit secrets. The site reads `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` from the environment. Stripe Checkout reads `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

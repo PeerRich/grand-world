@@ -26,6 +26,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-Runtime dependencies keep their own licenses, shipped with each package: three.js, React, Next.js, Base UI, Tailwind CSS, clsx, tailwind-merge and the Upstash SDK (MIT), class-variance-authority (Apache 2.0), lucide (ISC).
+Runtime dependencies keep their own licenses, shipped with each package: three.js, React, Next.js, Base UI, Tailwind CSS, clsx, tailwind-merge, the Upstash SDK, Leaflet, React Leaflet, d3-geo and the Stripe SDK (MIT), class-variance-authority (Apache 2.0), lucide (ISC).
 
-The site uses Archivo, Anek Devanagari and Alexandria, under the SIL Open Font License 1.1. Coastlines come from Natural Earth, public domain.
+The site uses Archivo, Anek Devanagari and Alexandria, under the SIL Open Font License 1.1. Coastlines come from Natural Earth, public domain. Street maps on `/fund` are © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License.

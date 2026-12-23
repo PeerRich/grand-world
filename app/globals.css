@@ -95,3 +95,11 @@
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Leaflet ships a light chrome. Keep OSM tiles readable on the dark site. */
+.claim-map .leaflet-container { background: var(--ink); font-family: inherit; }
+.claim-map .leaflet-tile-pane { filter: brightness(0.72) saturate(0.7) contrast(1.05); }
+.claim-map .leaflet-control-attribution { background: rgb(10 16 18 / 0.82); color: var(--muted); }
+.claim-map .leaflet-control-attribution a { color: var(--sodium); }
+.claim-map .leaflet-bar a { background: var(--surface); color: var(--foreground); border-color: var(--line); }
+.claim-map .leaflet-bar a:hover { background: var(--raised); }

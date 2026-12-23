@@ -53,6 +53,23 @@ Single player is free on Windows, Mac, Linux and in the browser, with the full s
 
 The sign-up forms need `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Without them the site runs normally and the forms say that sign-ups are unavailable.
 
+## Fund an area
+
+`/fund` lets a visitor draw a polygon on OpenStreetMap, see a pessimistic budget for generating that ground, and donate through Stripe Checkout. Real-world sector generation is not running yet: a paid claim is stored and drawn on the map.
+
+Set these environment variables from the Stripe Dashboard (use a restricted key with Checkout Session write and webhook read, never commit the values):
+
+| Variable | Purpose |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | Server key for creating Checkout Sessions |
+| `STRIPE_WEBHOOK_SECRET` | Signing secret for `POST /api/stripe/webhook` |
+| `NEXT_PUBLIC_SITE_URL` | Public origin used in success and cancel URLs, for example `https://grandworld.example` |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Durable claim storage. Without them, claims stay in memory for local preview only |
+
+Point a Stripe webhook at `/api/stripe/webhook` and subscribe to `checkout.session.completed` and `checkout.session.async_payment_succeeded`. For local testing, `stripe listen --forward-to localhost:3000/api/stripe/webhook` prints a `whsec_` secret.
+
+The server always recomputes geodesic area and the minimum donation. The success page does not record the claim.
+
 ## License
 
 [MIT](LICENSE). Coastlines on the map come from [Natural Earth](https://www.naturalearthdata.com), public domain. Interface components are adapted from [coss ui](https://coss.com/ui). See [third-party notices](THIRD_PARTY_NOTICES.md).
