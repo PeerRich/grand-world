@@ -1,0 +1,4 @@
+.build-prompt.md
+node_modules
+.next
+.vercel
